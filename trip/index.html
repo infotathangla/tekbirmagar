@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101311">
+    <meta name="description" content="A travel journal entry by Tek Dai Tathangla.">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <title>Travel journal — Tek Dai Tathangla</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="../theme.js"></script>
+    <link rel="stylesheet" href="../styles.css">
+    <script src="../travel-data.js" defer></script>
+    <script src="../trip.js" defer></script>
+  </head>
+  <body class="trip-page">
+    <header class="site-header">
+      <a class="wordmark" href="../#home" aria-label="Tek Dai Tathangla home">
+        <svg class="brand-mark" viewBox="0 0 52 42" aria-hidden="true">
+          <path d="M3 36 17 13l8 12L33 8l16 28H3Z"/>
+          <path d="m13 36 8-12 5 7 7-11 10 16"/>
+          <circle cx="41" cy="7" r="3"/>
+        </svg>
+        <span class="wordmark-name"><span>TEK DAI</span><span>TATHANGLA</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../#story">About</a>
+        <a href="../#history">Travel history</a>
+        <a href="../#routes">Routes</a>
+        <a href="../#next">Up next</a>
+        <a class="nav-cta" href="mailto:hello@example.com">Say hello <span aria-hidden="true">↗</span></a>
+      </nav>
+      <div class="theme-toggle" role="group" aria-label="Color theme">
+        <button class="theme-option" type="button" data-theme-choice="light" aria-label="Light mode" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+        <button class="theme-option" type="button" data-theme-choice="dark" aria-label="Dark mode" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="trip-detail" id="trip-detail" aria-live="polite">
+        <div class="trip-detail-image-wrap">
+          <img class="trip-detail-image" id="trip-image" src="" alt="">
+          <span class="trip-image-shade"></span>
+          <div class="trip-detail-heading">
+            <a class="trip-back-link" href="../#history">← All journeys</a>
+            <p class="eyebrow" id="trip-meta"></p>
+            <h1 id="trip-title">Loading journey…</h1>
+          </div>
+        </div>
+        <div class="trip-detail-content section-wrap">
+          <div class="trip-story">
+            <p class="eyebrow">THE STORY</p>
+            <p class="trip-description" id="trip-description"></p>
+            <p class="trip-id-label">LOCATION ID <code id="trip-id"></code></p>
+          </div>
+          <div class="trip-itinerary">
+            <p class="eyebrow">THE ITINERARY</p>
+            <h2>Stops along<br>the <em>way.</em></h2>
+            <ol class="route-stops" id="trip-stops"></ol>
+          </div>
+        </div>
+        <section class="trip-gallery section-wrap" id="trip-gallery-section" hidden>
+          <p class="eyebrow">MOMENTS ALONG THE WAY</p>
+          <h2>Postcards from<br><em>the journey.</em></h2>
+          <div class="trip-gallery-grid" id="trip-gallery"></div>
+        </section>
+      </section>
+      <section class="trip-not-found section-wrap" id="trip-not-found" hidden>
+        <p class="eyebrow">JOURNAL ENTRY NOT FOUND</p>
+        <h1>That place is<br><em>still out there.</em></h1>
+        <p class="body-copy">We couldn't find a journey with that location ID. Check the link or browse all travel stories.</p>
+        <a class="button button-light" href="../#history">Browse journeys <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark" href="../#home" aria-label="Tek Dai Tathangla home">
+        <svg class="brand-mark" viewBox="0 0 52 42" aria-hidden="true">
+          <path d="M3 36 17 13l8 12L33 8l16 28H3Z"/>
+          <path d="m13 36 8-12 5 7 7-11 10 16"/>
+          <circle cx="41" cy="7" r="3"/>
+        </svg>
+        <span class="wordmark-name"><span>TEK DAI</span><span>TATHANGLA</span></span>
+      </a>
+      <p>Made with curiosity, wherever I am.</p>
+      <a class="back-top" href="../#home">Back to home ↑</a>
+      <span class="copyright">© <span id="year"></span> TEK DAI TATHANGLA</span>
+    </footer>
+  </body>
+</html>

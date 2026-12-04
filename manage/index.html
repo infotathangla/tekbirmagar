@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101311">
+    <meta name="description" content="Add, edit, and preview travel stories for the Tek Dai Tathangla travel journal.">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <title>Manage travel stories — Tek Dai Tathangla</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="../theme.js"></script>
+    <link rel="stylesheet" href="../styles.css">
+    <script src="../travel-data.js" defer></script>
+    <script src="../manage.js" defer></script>
+  </head>
+  <body class="manage-page">
+    <header class="site-header manage-header">
+      <a class="wordmark" href="../#home" aria-label="Tek Dai Tathangla home">
+        <svg class="brand-mark" viewBox="0 0 52 42" aria-hidden="true">
+          <path d="M3 36 17 13l8 12L33 8l16 28H3Z"/>
+          <path d="m13 36 8-12 5 7 7-11 10 16"/>
+          <circle cx="41" cy="7" r="3"/>
+        </svg>
+        <span class="wordmark-name"><span>TEK DAI</span><span>TATHANGLA</span></span>
+      </a>
+      <a class="back-top" href="../#history">← Back to travel journal</a>
+      <div class="theme-toggle" role="group" aria-label="Color theme">
+        <button class="theme-option" type="button" data-theme-choice="light" aria-label="Light mode" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+        <button class="theme-option" type="button" data-theme-choice="dark" aria-label="Dark mode" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="manage-main section-wrap">
+      <div class="manage-heading">
+        <p class="eyebrow">YOUR TRAVEL JOURNAL</p>
+        <h1>Add a story.<br>Keep the <em>memories.</em></h1>
+        <p class="body-copy">Write about a place, add a photo and stops, then preview it. Keep your changes or go back and change anything before downloading. On the published site, Cloudflare Access must protect this editor with an email sign-in code. Local previews are not protected.</p>
+      </div>
+
+      <div class="manage-layout">
+        <form class="editor-form" id="trip-form" novalidate>
+          <label class="field-label" for="trip-picker">Choose a story to edit</label>
+          <select id="trip-picker">
+            <option value="">＋ Add a new story</option>
+          </select>
+          <button class="delete-story-button" id="delete-story-button" type="button" hidden>Delete this story</button>
+
+          <div class="form-grid">
+            <label class="field-label" for="trip-id-input">Unique location ID
+              <input id="trip-id-input" name="id" required pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="my-trip-2026">
+            </label>
+            <label class="field-label" for="trip-place-input">Place / country
+              <input id="trip-place-input" name="place" required placeholder="Nepal">
+            </label>
+            <label class="field-label" for="trip-date-input">Travel date
+              <input id="trip-date-input" name="date" required placeholder="October 2026">
+            </label>
+            <label class="field-label" for="trip-category-input">Category
+              <select id="trip-category-input" name="category">
+                <option value="mountains">Mountains</option>
+                <option value="city">City escapes</option>
+                <option value="coast">By the water</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field-label" for="trip-title-input">Story title
+            <input id="trip-title-input" name="title" required placeholder="A week above the clouds">
+          </label>
+          <label class="field-label" for="trip-description-input">Description
+            <textarea id="trip-description-input" name="description" rows="5" required placeholder="What did you see, do, and remember?"></textarea>
+          </label>
+          <label class="field-label" for="trip-image-input">Photo URL or path
+            <input id="trip-image-input" name="image" placeholder="images/my-trip.jpg">
+          </label>
+          <label class="field-label" for="trip-photo-input">Or choose a photo from your device
+            <input id="trip-photo-input" name="photo" type="file" accept="image/*">
+            <span class="field-hint">Photos are included in the download. For best results, use an image under 2 MB.</span>
+          </label>
+          <label class="field-label" for="trip-alt-input">Describe the photo for accessibility
+            <input id="trip-alt-input" name="imageAlt" required placeholder="Snow-covered peaks above a mountain village">
+          </label>
+          <label class="field-label" for="trip-stops-input">Itinerary stops
+            <textarea id="trip-stops-input" name="stops" rows="5" required placeholder="Kathmandu | Start · 1,400 m&#10;Lukla | Trailhead · 2,860 m&#10;Everest Base Camp | Destination · 5,364 m"></textarea>
+            <span class="field-hint">One stop per line: Place | short note</span>
+          </label>
+          <fieldset class="gallery-editor">
+            <legend>More photos &amp; captions</legend>
+            <p class="field-hint">Add as many gallery photos as you like. Give each one a short caption and an accessibility description.</p>
+            <div class="gallery-fields" id="gallery-fields"></div>
+            <button class="text-button add-photo-button" id="add-photo-button" type="button">+ Add an image and description</button>
+          </fieldset>
+          <label class="feature-option"><input id="trip-feature-input" type="checkbox"> Feature this itinerary on the homepage</label>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <button class="button button-light preview-button" type="submit">Preview this story <span aria-hidden="true">→</span></button>
+        </form>
+
+        <section class="preview-panel" aria-live="polite">
+          <p class="eyebrow">PREVIEW</p>
+          <div class="preview-card" id="preview-card">
+            <div class="preview-image-wrap">
+              <img id="preview-image" alt="">
+              <span class="preview-placeholder">Your photo<br>will appear here</span>
+            </div>
+            <div class="preview-copy">
+              <div class="card-meta"><span id="preview-place">YOUR DESTINATION</span><span id="preview-date">YOUR DATE</span></div>
+              <h2 id="preview-title">Your story title</h2>
+              <p id="preview-description">Your description will appear here. Add a few details that make this journey yours.</p>
+              <ol class="route-stops" id="preview-stops"></ol>
+              <p class="trip-id-label">LOCATION ID <code id="preview-id">your-location-id</code></p>
+              <div class="preview-gallery" id="preview-gallery"></div>
+            </div>
+          </div>
+          <div class="preview-actions" id="preview-actions" hidden>
+            <button class="button button-light" id="keep-button" type="button">Keep this story <span aria-hidden="true">✓</span></button>
+            <button class="text-button" id="change-button" type="button">Change it</button>
+          </div>
+          <div class="save-panel" id="save-panel" hidden>
+            <p class="eyebrow">SAVED IN THIS DRAFT</p>
+            <p id="save-message">Your story is ready.</p>
+            <button class="button button-light" id="download-button" type="button">Download trips file <span aria-hidden="true">↓</span></button>
+            <button class="text-button" id="add-another-button" type="button">Add another story</button>
+            <p class="field-hint">Your download contains all saved stories. Upload it to your website as <code>travel-data.js</code> to publish the changes.</p>
+          </div>
+        </section>
+      </div>
+      <p class="edit-note manage-note">“Keep this story” saves your changes in this editor draft. Download the trips file, then replace the existing <code>travel-data.js</code> in your website project to publish them.</p>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark" href="../#home" aria-label="Tek Dai Tathangla home">
+        <svg class="brand-mark" viewBox="0 0 52 42" aria-hidden="true">
+          <path d="M3 36 17 13l8 12L33 8l16 28H3Z"/>
+          <path d="m13 36 8-12 5 7 7-11 10 16"/>
+          <circle cx="41" cy="7" r="3"/>
+        </svg>
+        <span class="wordmark-name"><span>TEK DAI</span><span>TATHANGLA</span></span>
+      </a>
+      <p>Made with curiosity, wherever I am.</p>
+      <a class="back-top" href="../#home">Back to home ↑</a>
+      <span class="copyright">© <span id="year"></span> TEK DAI TATHANGLA</span>
+    </footer>
+  </body>
+</html>
