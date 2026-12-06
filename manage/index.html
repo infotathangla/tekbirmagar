@@ -40,9 +40,10 @@
       <div class="manage-heading">
         <p class="eyebrow">YOUR TRAVEL JOURNAL</p>
         <h1>Add a story.<br>Keep the <em>memories.</em></h1>
-        <p class="body-copy">Write about a place, add a photo and stops, then preview it. Keep your changes or go back and change anything before downloading. On the published site, Cloudflare Access must protect this editor with an email sign-in code. Local previews are not protected.</p>
+        <p class="body-copy">Add a new story or manage your published stories. Preview your changes, then post them to your website.</p>
       </div>
 
+      <div class="preview-actions"><button class="button button-light" id="new-post-button" type="button">Add post</button><button class="text-button" id="manage-posts-button" type="button">Manage posts</button></div>
       <div class="manage-layout">
         <form class="editor-form" id="trip-form" novalidate>
           <label class="field-label" for="trip-picker">Choose a story to edit</label>
@@ -98,7 +99,8 @@
           </fieldset>
           <label class="feature-option"><input id="trip-feature-input" type="checkbox"> Feature this itinerary on the homepage</label>
           <p class="form-error" id="form-error" role="alert" hidden></p>
-          <button class="button button-light preview-button" type="submit">Preview this story <span aria-hidden="true">→</span></button>
+          <button class="button button-light preview-button" type="submit">Preview <span aria-hidden="true">→</span></button>
+        <button class="button button-light" id="post-button" type="submit">Post</button>
         </form>
 
         <section class="preview-panel" aria-live="polite">
@@ -118,11 +120,11 @@
             </div>
           </div>
           <div class="preview-actions" id="preview-actions" hidden>
-            <button class="button button-light" id="keep-button" type="button">Keep this story <span aria-hidden="true">✓</span></button>
+            <button class="button button-light" id="keep-button" type="button">Post <span aria-hidden="true">✓</span></button>
             <button class="text-button" id="change-button" type="button">Change it</button>
           </div>
           <div class="save-panel" id="save-panel" hidden>
-            <p class="eyebrow">SAVED IN THIS DRAFT</p>
+            <p class="eyebrow">PUBLISHING STATUS</p>
             <p id="save-message">Your story is ready.</p>
             <button class="button button-light" id="download-button" type="button">Download trips file <span aria-hidden="true">↓</span></button>
             <button class="text-button" id="add-another-button" type="button">Add another story</button>
@@ -130,7 +132,7 @@
           </div>
         </section>
       </div>
-      <p class="edit-note manage-note">“Keep this story” saves your changes in this editor draft. Download the trips file, then replace the existing <code>travel-data.js</code> in your website project to publish them.</p>
+      <p class="edit-note manage-note">After posting, your story appears on the homepage when the site finishes deploying.</p>
     </main>
 
     <footer class="site-footer">

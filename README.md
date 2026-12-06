@@ -66,3 +66,15 @@ Cloudflare Access is the login gate; the site itself never stores your Gmail pas
 In `/manage/`, add/edit/delete a post, preview it, choose **Keep this story**, then download `travel-data.js`. Replace your local copy with the downloaded file and commit/push it to GitHub. Cloudflare Pages will deploy the update; keep a backup of your local data file.
 
 DNS and HTTPS setup can take time. Cloudflare has free plan limits and may change dashboard labels. Use its current [Pages custom-domain guide](https://developers.cloudflare.com/pages/configuration/custom-domains/), [Access one-time PIN guide](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/one-time-pin/), and [self-hosted Access application guide](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/).
+
+## Direct publishing setup
+
+In the Pages project's production Variables and Secrets, configure these values and redeploy.
+
+- GITHUB_TOKEN must be an encrypted fine-grained GitHub token scoped to infotathangla/tekbirmagar with Contents read and write permission.
+- ACCESS_TEAM_DOMAIN is your Cloudflare Access team hostname, for example your-team.cloudflareaccess.com.
+- ACCESS_AUD is the Application Audience (AUD) tag for the Access application protecting tathangla.com/manage*.
+
+The Access application must allow only your owner email. Protect /manage* including /manage/publish. The publishing endpoint independently verifies the Access JWT signature and audience.
+
+Add post clears the editor for a new story. Manage posts opens existing stories. Preview displays a draft. Post commits the data to main and triggers the connected Pages deployment. Publishing reports conflicts if another editor has changed the data. The download button remains available as a backup. Deletion currently changes the local draft and is included when the next story is posted.

@@ -370,28 +370,57 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
+  if (event.submitter?.id === "post-button") {
+    pendingTrip = trip;
+    document.querySelector("#keep-button").click();
+    return;
+  }
   pendingTrip = trip;
   renderPreview(trip);
   previewActions.scrollIntoView({ behavior: "smooth", block: "nearest" });
 });
 
-document.querySelector("#keep-button").addEventListener("click", () => {
-  if (!pendingTrip) return;
-  const index = trips.findIndex((trip) => trip.id === editingId);
-  if (index >= 0) trips[index] = pendingTrip;
-  else trips.push(pendingTrip);
+let publishSha = null;
+let publishing = false;
 
-  if (featureInput.checked) featuredTripId = pendingTrip.id;
-  else if (featuredTripId === editingId) featuredTripId = trips[0]?.id || "";
+async function publishStories(nextTrips, nextFeaturedId) {
+  if (!publishSha) throw new Error("Publishing is unavailable. Configure Cloudflare publishing, then reload the editor.");
+  const response = await fetch("/manage/publish", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ sha: publishSha, data: { trips: nextTrips, featuredTripId: nextFeaturedId } })
+  });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || "Publishing failed.");
+  publishSha = result.sha;
+}
 
-  editingId = pendingTrip.id;
-  deleteStoryButton.hidden = false;
-  updatePicker(editingId);
-  document.querySelector("#save-message").textContent =
-    `“${pendingTrip.title}” is kept in this draft. Download the trips file to publish it.`;
-  previewActions.hidden = true;
-  savePanel.hidden = false;
-  pendingTrip = null;
+document.querySelector("#keep-button").addEventListener("click", async () => {
+  if (!pendingTrip || publishing) return;
+  publishing = true;
+  const post = structuredClone(pendingTrip);
+  const nextTrips = trips.filter(trip => trip.id !== editingId);
+  nextTrips.unshift(post);
+  const nextFeatured = featureInput.checked ? post.id : (featuredTripId === editingId ? nextTrips[0]?.id || "" : featuredTripId);
+  try {
+    await publishStories(nextTrips, nextFeatured);
+    trips = nextTrips;
+    featuredTripId = nextFeatured;
+    editingId = post.id;
+    updatePicker(editingId);
+    deleteStoryButton.hidden = false;
+    document.querySelector("#save-message").textContent = "Posted successfully. Your homepage will update when deployment finishes.";
+    previewActions.hidden = true;
+    savePanel.hidden = false;
+    pendingTrip = null;
+  } catch (error) { showError(error.message); }
+  finally { publishing = false; }
+});
+
+document.querySelector("#new-post-button").addEventListener("click", clearForm);
+document.querySelector("#manage-posts-button").addEventListener("click", () => {
+  if (trips.length) loadTrip(trips[0].id);
+  picker.focus();
 });
 
 document.querySelector("#change-button").addEventListener("click", () => {
@@ -415,3 +444,12 @@ document.querySelector("#download-button").addEventListener("click", () => {
 
 updatePicker();
 loadTrip("");
+
+fetch("/manage/publish").then(async response => {
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || "Publishing is unavailable.");
+  publishSha = result.sha;
+  trips = result.data.trips;
+  featuredTripId = result.data.featuredTripId;
+  updatePicker(editingId);
+}).catch(error => showError(error.message));
