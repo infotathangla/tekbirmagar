@@ -91,7 +91,7 @@ function loadTrip(id) {
   descriptionInput.value = trip.description;
   imageInput.value = trip.image.startsWith("data:") ? "" : trip.image;
   altInput.value = trip.imageAlt;
-  stopsInput.value = trip.stops.map((stop) => `${stop.place} | ${stop.note}`).join("\n");
+  stopsInput.value = trip.stops.map((stop) => stop.note ? [stop.place, stop.note].join(" | ") : stop.place).join("\n");
   featureInput.checked = featuredTripId === trip.id;
   draftImage = trip.image.startsWith("data:") ? trip.image : "";
   photoInput.value = "";
@@ -110,7 +110,7 @@ function readFormTrip() {
   const stops = stopLines.map((line) => {
     const [place, ...note] = line.split("|");
     return { place: place.trim(), note: note.join("|").trim() };
-  }).filter((stop) => stop.place && stop.note);
+  }).filter((stop) => stop.place);
   const gallery = [...galleryFields.querySelectorAll("[data-gallery-photo]")].reduce(
     (result, row) => {
       const source = row.dataset.imageData || row.querySelector("[data-photo-url]").value.trim();
@@ -361,12 +361,8 @@ form.addEventListener("submit", (event) => {
     showError("Add a photo URL/path or choose a photo from your device.");
     return;
   }
-  if (!trip.stops.length) {
-    showError("Add at least one route stop using Place | short note.");
-    return;
-  }
   if (trip.stops.length !== stopsInput.value.split(/\r?\n/).filter((line) => line.trim()).length) {
-    showError("Each route stop needs a place and a short note separated by |.");
+    showError("Enter a place before the | for each route stop.");
     return;
   }
   if (hasIncompletePhoto) {
