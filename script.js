@@ -1,4 +1,8 @@
 const homepageUrl = new URL(window.location.href);
+if (homepageUrl.pathname.startsWith("/cgi-sys/")) {
+  homepageUrl.pathname = "/";
+  window.history.replaceState(window.history.state, "", homepageUrl);
+}
 if (homepageUrl.searchParams.get("home") === "1") {
   homepageUrl.searchParams.delete("home");
   window.history.replaceState(window.history.state, "", homepageUrl);
@@ -89,7 +93,7 @@ if (featuredTrip) {
   emptyMessage.textContent = "No travel stories yet. Add your first journey to start the journal.";
   journeyGrid.append(emptyMessage);
   document.querySelector("#routes").hidden = true;
-  document.querySelector('.site-nav a[href="index.html#routes"]').hidden = true;
+  document.querySelector('.site-nav a[href="/#routes"]').hidden = true;
 }
 
 filterButtons.forEach((button) => {
