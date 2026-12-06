@@ -1,3 +1,9 @@
+const homepageUrl = new URL(window.location.href);
+if (homepageUrl.searchParams.get("home") === "1") {
+  homepageUrl.searchParams.delete("home");
+  window.history.replaceState(window.history.state, "", homepageUrl);
+}
+
 const filterButtons = document.querySelectorAll(".filter-button");
 const journeyGrid = document.querySelector("#journey-grid");
 const menuToggle = document.querySelector(".menu-toggle");
